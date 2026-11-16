@@ -132,6 +132,7 @@ in
     docker-credential-helpers
     android-tools
     krita
+    github-copilot-cli
 
     # System-wide python packages 
     (python314.withPackages (ps: with ps; [
