@@ -20,6 +20,21 @@ in
   hardware.opentabletdriver.enable = true;
   boot.kernelModules = [ "uinput" ];
 
+  # For corsair keyboard
+  # TODO: drop override once ckb-next PR #1290 (K70 Core RGB TKL) is merged into nixpkgs
+  hardware.ckb-next = {
+    enable = true;
+    package = pkgs.ckb-next.overrideAttrs (old: {
+      version = "0.6.2-unstable-pr1290";
+      src = pkgs.fetchFromGitHub {
+        owner = "lafriks-fork";
+        repo = "ckb-next";
+        rev = "5160317adc1a0a5b138556cda874aa60f4570c94";
+        hash = "sha256-H8bKTsnoRjfzuw15xyGmIGbyyhA2ak6WQ/wY1/z9xcQ=";
+      };
+    });
+  };
+
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
