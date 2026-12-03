@@ -10,6 +10,7 @@
     ./cava.nix
     ./rofi.nix
     ./foot.nix
+    ./mimeapps.nix
   ];
  
   nixpkgs.config.allowUnfree = true;
